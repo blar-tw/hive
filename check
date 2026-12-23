@@ -1,0 +1,3 @@
+#!/bin/bash
+# Exits 0 if the app still runs. Rewritten when the skeleton is built. Must stay under one minute.
+exit 0

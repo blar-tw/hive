@@ -1,0 +1,10 @@
+{
+  "env": { "PYTHONUTF8": "1" },
+  "permissions": { "allow": ["Bash(bash .claude/hive/land.sh *)", "Bash(bash .claude/hive/look.sh *)", "Bash(bash ./check)"] },
+  "hooks": {
+    "SessionStart":     [ { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hive/news.sh\" SessionStart", "timeout": 15 } ] } ],
+    "UserPromptSubmit": [ { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hive/news.sh\" UserPromptSubmit", "timeout": 15 } ] } ],
+    "PreToolUse":       [ { "matcher": "Bash", "hooks": [ { "type": "command", "if": "Bash(bash .claude/hive/land.sh *)", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hive/land.sh\" PreToolUse", "timeout": 15 } ] } ],
+    "PostToolBatch":    [ { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hive/news.sh\" PostToolBatch", "timeout": 15 } ] } ]
+  }
+}
